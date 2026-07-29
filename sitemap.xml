@@ -2,13 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://dont.kr/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://dont.kr/tags/jackson/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://dont.kr/posts/2026/2026-07-29-jackson-kotlin-delegating-creator/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://dont.kr/tags/kotlin/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://dont.kr/posts/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://dont.kr/tags/</loc>
+    <lastmod>2026-07-29T00:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://dont.kr/tags/ai/</loc>
     <lastmod>2026-07-08T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://dont.kr/tags/context/</loc>
-    <lastmod>2026-07-08T00:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://dont.kr/</loc>
     <lastmod>2026-07-08T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://dont.kr/tags/harness/</loc>
@@ -17,13 +32,7 @@
     <loc>https://dont.kr/tags/loop/</loc>
     <lastmod>2026-07-08T00:00:00+09:00</lastmod>
   </url><url>
-    <loc>https://dont.kr/posts/</loc>
-    <lastmod>2026-07-08T00:00:00+09:00</lastmod>
-  </url><url>
     <loc>https://dont.kr/tags/prompt/</loc>
-    <lastmod>2026-07-08T00:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://dont.kr/tags/</loc>
     <lastmod>2026-07-08T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://dont.kr/posts/2026/2026-07-08-ai-agent-engineering/</loc>
@@ -66,9 +75,6 @@
     <lastmod>2026-03-22T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://dont.kr/posts/2026/2026-03-22-java-thread-vs-kotlin-coroutine/</loc>
-    <lastmod>2026-03-22T00:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://dont.kr/tags/kotlin/</loc>
     <lastmod>2026-03-22T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://dont.kr/tags/db/</loc>

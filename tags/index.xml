@@ -6,8 +6,22 @@
     <description>Recent content in Tags on DoNT - Do Not Think!!!</description>
     <generator>Hugo</generator>
     <language>ko-kr</language>
-    <lastBuildDate>Wed, 08 Jul 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 29 Jul 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://dont.kr/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Jackson</title>
+      <link>https://dont.kr/tags/jackson/</link>
+      <pubDate>Wed, 29 Jul 2026 00:00:00 +0900</pubDate>
+      <guid>https://dont.kr/tags/jackson/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kotlin</title>
+      <link>https://dont.kr/tags/kotlin/</link>
+      <pubDate>Wed, 29 Jul 2026 00:00:00 +0900</pubDate>
+      <guid>https://dont.kr/tags/kotlin/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Ai</title>
       <link>https://dont.kr/tags/ai/</link>
@@ -111,13 +125,6 @@
       <link>https://dont.kr/tags/java/</link>
       <pubDate>Sun, 22 Mar 2026 00:00:00 +0900</pubDate>
       <guid>https://dont.kr/tags/java/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Kotlin</title>
-      <link>https://dont.kr/tags/kotlin/</link>
-      <pubDate>Sun, 22 Mar 2026 00:00:00 +0900</pubDate>
-      <guid>https://dont.kr/tags/kotlin/</guid>
       <description></description>
     </item>
     <item>
