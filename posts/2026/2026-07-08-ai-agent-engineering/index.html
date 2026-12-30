@@ -2,11 +2,9 @@
 <html lang="ko" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>프롬프트에서 루프까지: AI 에이전트 엔지니어링 용어 정리 | DoNT - Do Not Think!!!</title>
-<meta name="keywords" content="ai, prompt, context, harness, loop">
 <meta name="description" content="LLM(대규모 언어 모델, Large Language Model) 실무가 발전하면서 관심사가 프롬프트에서 컨텍스트로, 다시 하네스와 루프로 넓어졌습니다. 각 단계에서 새로운 용어가 생겼는데, 네 용어 모두 아직 ISO/IEEE 같은 공식 표준은 아니고 실무에서 굳어지는 중인 표현입니다. 무엇을 설계하는 기술인지, 어디에서 나와 어떻게 퍼졌는지 정리해 봅니다.
 프롬프트 엔지니어링 (Prompt Engineering)
 모델에 주는 지시문 하나를 잘 작성하는 기술입니다. 역할 부여, 예시 제공(few-shot), 단계적 사고 유도(chain-of-thought), 출력 형식 지정 등이 대표적입니다.
@@ -18,14 +16,12 @@
 프롬프트 한 줄이 아니라 컨텍스트 윈도우 전체를 무엇으로 채울지 다루는 기술입니다. 검색 문서, 대화 이력, 메모리, 도구 결과 등을 선별하고 압축해 배치합니다.">
 <meta name="author" content="">
 <link rel="canonical" href="https://dont.kr/posts/2026/2026-07-08-ai-agent-engineering/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.54345c2e8a8e18a801a9b2676ef275abd967b07565669a037c2716c623f04033.css" integrity="sha256-VDRcLoqOGKgBqbJnbvJ1q9lnsHVlZpoDfCcWxiPwQDM=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.903f76f2274ff93c2632a1937bf021a2658ae9d75a5c0ee5183a653f6fce6f9c.css" integrity="sha256-kD928idP&#43;TwmMqGTe/AhomWK6ddaXA7lGDplP2/Ob5w=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dont.kr/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dont.kr/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dont.kr/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://dont.kr/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dont.kr/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="ko" href="https://dont.kr/posts/2026/2026-07-08-ai-agent-engineering/">
 <noscript>
     <style>
@@ -212,7 +208,7 @@
     </h1>
     <div class="post-meta">
 
-<span title='2026-07-08 00:00:00 +0900 KST'>2026년 7월 8일</span>
+<span title='2026-07-08T00:00:00+09:00'>2026년 7월 8일</span>
 
 </div>
   </header> 
@@ -333,22 +329,38 @@
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -360,14 +372,20 @@
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

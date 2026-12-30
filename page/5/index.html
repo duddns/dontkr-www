@@ -1,24 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko" dir="auto" data-theme="auto">
 
-<head>
-	<meta name="generator" content="Hugo 0.164.0"><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>DoNT - Do Not Think!!!</title>
-
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://dont.kr/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.54345c2e8a8e18a801a9b2676ef275abd967b07565669a037c2716c623f04033.css" integrity="sha256-VDRcLoqOGKgBqbJnbvJ1q9lnsHVlZpoDfCcWxiPwQDM=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.903f76f2274ff93c2632a1937bf021a2658ae9d75a5c0ee5183a653f6fce6f9c.css" integrity="sha256-kD928idP&#43;TwmMqGTe/AhomWK6ddaXA7lGDplP2/Ob5w=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://dont.kr/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://dont.kr/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://dont.kr/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://dont.kr/apple-touch-icon.png">
-<link rel="mask-icon" href="https://dont.kr/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://dont.kr/index.xml" title="rss">
 <link rel="alternate" hreflang="ko" href="https://dont.kr/">
 <noscript>
@@ -102,6 +97,7 @@
   ]
 }
 </script>
+	<meta name="generator" content="Hugo 0.173.2">
 </head>
 <body class="list" id="top">
     <header class="header">
@@ -160,7 +156,7 @@
   </div>
   <footer class="entry-footer">
 
-<span title='2018-08-08 14:32:00 +0900 KST'>2018년 8월 8일</span></footer>
+<span title='2018-08-08T14:32:00+09:00'>2018년 8월 8일</span></footer>
   <a class="entry-link" aria-label="post link to [Backup] Spirng Boot embedded tomcat 매우 늦게 실행되는 문제" href="https://dont.kr/posts/2018/2018-08-08-spirng-boot-embedded-tomcat-%EB%A7%A4%EC%9A%B0-%EB%8A%A6%EA%B2%8C-%EC%8B%A4%ED%96%89%EB%90%98%EB%8A%94-%EB%AC%B8%EC%A0%9C/"></a>
 </article>
 
@@ -175,7 +171,7 @@
   </div>
   <footer class="entry-footer">
 
-<span title='1979-11-10 00:00:00 +0900 KST'>1979년 11월 10일</span></footer>
+<span title='1979-11-10T00:00:00+09:00'>1979년 11월 10일</span></footer>
   <a class="entry-link" aria-label="post link to Hello World" href="https://dont.kr/posts/1979/1979-11-10-hello-world/"></a>
 </article>
 <footer class="page-footer">
@@ -215,22 +211,38 @@
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -242,14 +254,20 @@
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
